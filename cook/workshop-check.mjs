@@ -1,0 +1,15 @@
+import { createRequire } from 'node:module';
+import { join } from 'node:path';
+const require = createRequire(join(process.env.TEMP, 'gvtest', 'index.js'));
+const puppeteer = require('puppeteer-core');
+const browser = await puppeteer.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+const page = await browser.newPage();
+await page.setViewport({ width: 1280, height: 720 });
+const errors = [];
+page.on('pageerror', (e) => errors.push(String(e)));
+page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+await page.goto('http://localhost:5173/builder.html', { waitUntil: 'load' });
+await new Promise((r) => setTimeout(r, 8000));
+await page.screenshot({ path: 'cook/stills/workshop_check.png' });
+console.log('errors:', errors.length ? errors.join('\n') : 'none');
+await browser.close();

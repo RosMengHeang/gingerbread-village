@@ -1,0 +1,8 @@
+node_modules
+dist
+*.log
+cook/stills/
+cook/compare/
+cook/refs/
+cook/refs_sheet.jpg
+cook/video/sheet.jpg

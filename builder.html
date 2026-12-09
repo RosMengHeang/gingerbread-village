@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b1030" />
+    <meta name="description" content="Decorate your own 3D gingerbread house with drag-and-drop candy." />
+    <title>Gingerbread Workshop · Decorate your house</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍬</text></svg>" />
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+    <div id="loader"><div class="spinner"></div><span>Mixing the icing…</span></div>
+
+    <header class="topbar">
+      <a class="back" href="./">← Play the game</a>
+      <div class="title">
+        <h1>Gingerbread Workshop</h1>
+        <span id="count">0 decorations</span>
+      </div>
+      <div class="actions">
+        <button id="undo" title="Undo (Ctrl+Z)">↶ Undo</button>
+        <button id="redo" title="Redo (Ctrl+Y)">↷ Redo</button>
+        <button id="surprise" title="Add random decorations">✨ Surprise me</button>
+        <button id="clear" title="Remove every decoration">Clear</button>
+        <button id="snap" class="primary" title="Download a picture">Save picture</button>
+      </div>
+    </header>
+
+    <aside class="palette">
+      <section>
+        <h2>House</h2>
+        <div class="field"><span>Roof</span><div id="roofs" class="swatches"></div></div>
+        <div class="field"><span>Walls</span><div id="walls" class="chips"></div></div>
+        <div class="toggles">
+          <label class="toggle"><input type="checkbox" id="opt-snow" /> <span>Snow on roof</span></label>
+          <label class="toggle"><input type="checkbox" id="opt-glow" /> <span>Window lights</span></label>
+        </div>
+      </section>
+      <section class="grow">
+        <h2>Decorations <small>drag onto the house</small></h2>
+        <div id="parts"></div>
+      </section>
+    </aside>
+
+    <aside id="inspector" class="hidden">
+      <div class="insp-head">
+        <img id="insp-thumb" alt="" />
+        <div>
+          <h3 id="insp-name"></h3>
+          <span class="muted">Drag it to move</span>
+        </div>
+        <button id="insp-close" aria-label="Deselect">×</button>
+      </div>
+      <div class="field" id="insp-color-row"><span>Color</span><div id="insp-colors" class="swatches"></div></div>
+      <label class="field"><span>Size</span><input type="range" id="insp-size" min="0.4" max="2.5" step="0.05" /></label>
+      <label class="field"><span>Turn</span><input type="range" id="insp-spin" min="0" max="355" step="5" /></label>
+      <div class="insp-actions">
+        <button id="insp-dup" title="Ctrl+D">Duplicate</button>
+        <button id="insp-del" class="danger" title="Delete">Delete</button>
+      </div>
+      <p class="keys">R turn · [ ] size · Del remove</p>
+    </aside>
+
+    <div id="empty-hint">Drag a decoration from the left onto the house ✨</div>
+    <div class="help">Drag the scene to look around · Scroll or pinch to zoom · Click a decoration to edit it</div>
+    <img id="drag-ghost" alt="" />
+    <div id="toast"></div>
+
+    <script type="module" src="/src/builder/main.ts"></script>
+  </body>
+</html>

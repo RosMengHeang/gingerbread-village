@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b1a45" />
+    <meta name="description" content="Walk through a snowy 3D gingerbread village and collect the candy hidden inside every house." />
+    <title>Gingerbread Village</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏠</text></svg>" />
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+
+    <div id="loader"><div class="spinner"></div><span>Preheating the oven…</span></div>
+
+    <div id="hud" class="hidden">
+      <div class="card stat">
+        <svg class="candy-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 20V9a4 4 0 0 1 8 0" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/><path d="M8 20V9a4 4 0 0 1 8 0" fill="none" stroke="#e63946" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="2.4 2.4"/></svg>
+        <span id="candy">0</span><span id="candy-total" class="of">/ 35</span>
+      </div>
+      <div class="card tracker">
+        <div id="houses"></div>
+        <span class="label">Houses lit</span>
+      </div>
+      <div class="card stat right">
+        <button id="mute" aria-label="Toggle sound" aria-pressed="false">🔊</button>
+      </div>
+    </div>
+
+    <div id="hint"></div>
+    <div id="stick"><div id="knob"></div></div>
+    <div id="fade"></div>
+
+    <div id="overlay">
+      <div class="panel" id="panel">
+        <h1>Gingerbread <span>Village</span></h1>
+        <p>Snow buried the village overnight and the candy is hiding indoors. Walk the streets, step inside every house and gather its candy to light the windows again.</p>
+        <ul class="how">
+          <li><span class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span> or arrows to walk. On a phone, drag the left side.</li>
+          <li>Drag the screen or press <kbd>Q</kbd><kbd>E</kbd> to look around.</li>
+          <li><i class="dot house"></i>Walk into a door to go inside.</li>
+          <li><i class="dot candy"></i>Find 5 candy in each house to light it up. Light all 7.</li>
+        </ul>
+        <div class="btn-row">
+          <button class="btn" id="start">Start exploring</button>
+          <a class="btn alt" href="./builder.html">Decorate your own house</a>
+        </div>
+        <p class="hint">Press Enter to start, Esc to pause. Made for Factory Guildmas, stop 04.</p>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
